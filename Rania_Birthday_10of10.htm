@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf3f2">
+<title>Rania — A Birthday Story</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#302735;--muted:#837783;--rose:#c66d85;--rose2:#e9aab7;--cream:#fbf5f0;--gold:#c8a56a;--line:#eadfe0;--white:#fffdfb;--shadow:0 24px 80px #543b4a16}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 12% 10%,#f3dce4 0,transparent 35%),radial-gradient(ellipse at 88% 80%,#e9e2f0 0,transparent 38%),linear-gradient(135deg,#fbf5f0,#f8eff1 55%,#f4f0f7)}
+button{font:inherit;cursor:pointer}.progress{position:fixed;top:0;left:0;width:100%;height:3px;background:#eadfe0;z-index:40}.progress span{display:block;width:8.33%;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .5s}
+.nav{position:fixed;z-index:30;top:18px;left:50%;transform:translateX(-50%);width:min(1080px,calc(100% - 30px));display:flex;justify-content:space-between;align-items:center;padding:11px 17px;border:1px solid #ffffffb8;border-radius:16px;background:#fffdfbdc;backdrop-filter:blur(18px);box-shadow:0 8px 35px #5a39450c}.brand{font-family:'Playfair Display',serif;font-size:17px;letter-spacing:.04em}.brand span{color:var(--rose)}.navright{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.screen{display:none;min-height:100svh;padding:105px 18px 55px;align-items:center;justify-content:center;text-align:center}.screen.active{display:flex;animation:enter .8s cubic-bezier(.2,.75,.25,1)}@keyframes enter{from{opacity:0;transform:translateY(22px) scale(.99)}to{opacity:1;transform:none}}
+.wrap{width:min(940px,100%);margin:auto}.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);font-weight:700}.title{font-family:'Playfair Display',serif;font-size:clamp(40px,8vw,76px);font-weight:500;line-height:1.05;letter-spacing:-.035em;margin:18px 0;color:var(--ink)}.title em{font-weight:500;color:var(--rose)}h2{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,44px);font-weight:500;margin:12px 0 18px}.lead{font-size:clamp(15px,2vw,18px);line-height:1.9;color:#766b76;max-width:650px;margin:16px auto}.micro{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9b8d98}
+.hero-card,.surface{background:#fffdfbdc;border:1px solid #fff;border-radius:30px;box-shadow:var(--shadow);padding:clamp(25px,6vw,65px);position:relative;overflow:hidden}.hero-card:before,.surface:before{content:"";position:absolute;inset:9px;border:1px solid #eadde0;border-radius:23px;pointer-events:none}
+.hero-art{font-size:clamp(54px,10vw,94px);margin:18px 0 6px;filter:drop-shadow(0 14px 18px #b76e8620);animation:floaty 4s ease-in-out infinite}@keyframes floaty{50%{transform:translateY(-10px)}}
+.btn{border:1px solid transparent;border-radius:999px;padding:15px 27px;background:var(--ink);color:white;font-weight:600;font-size:13px;letter-spacing:.06em;box-shadow:0 10px 24px #30273520;transition:transform .25s,box-shadow .25s,background .25s}.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px #30273525;background:var(--rose)}.btn.light{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:none}.btn.gold{background:linear-gradient(120deg,#c7a16a,#e3c99b);color:#332a2b}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.ornament{color:var(--gold);letter-spacing:.5em;font-size:13px;margin:14px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left;margin:25px 0}.wish-tile{padding:23px;border:1px solid var(--line);border-radius:20px;background:#fffaf8}.wish-tile b{display:block;font-family:'Playfair Display',serif;font-size:21px;margin:9px 0;color:#765061}.wish-tile p{color:var(--muted);line-height:1.7;font-size:14px;margin:0}
+.cake{font-size:100px;cursor:pointer;filter:drop-shadow(0 14px 15px #aa73822a);transition:.25s}.cake:active{transform:scale(.92)}.candles{display:flex;justify-content:center;gap:15px;margin:14px}.candle{font-size:35px;border:0;background:transparent;transition:.25s}.candle.off{opacity:.3;filter:grayscale(1);transform:translateY(10px) scale(.8)}
+.balloon-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin:35px auto 20px;max-width:650px}.balloon{width:72px;height:91px;border:0;border-radius:52% 52% 48% 48%;color:#fff;font-size:19px;position:relative;box-shadow:inset -10px -9px 0 #0000000d,0 10px 18px #75556b14;animation:sway 2.5s ease-in-out infinite}.balloon:after{content:"";position:absolute;bottom:-9px;left:31px;border-width:10px 5px 0;border-style:solid;border-color:inherit;border-left-color:transparent;border-right-color:transparent}.balloon:before{content:"";position:absolute;bottom:-42px;left:35px;height:34px;border-left:1px solid #c7a9b6}.balloon.popped{animation:pop .25s forwards}@keyframes sway{50%{transform:translateY(-9px) rotate(3deg)}}@keyframes pop{to{transform:scale(1.6);opacity:0}}
+.flipgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:25px 0}.flip{height:150px;border:0;background:none;padding:0;perspective:900px}.flipinner{height:100%;width:100%;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.25,1)}.flip.open .flipinner{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:17px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:13px;box-shadow:0 10px 25px #51364b10}.front{background:linear-gradient(145deg,#f4e2e5,#f4edf5);border:1px solid white;color:#9c637a}.front strong{font-family:'Playfair Display',serif;font-size:18px;font-weight:500}.front span{font-size:28px;margin-bottom:10px}.back{transform:rotateY(180deg);background:#fff;border:1px solid #eadde0;color:#756574;font-size:12px;line-height:1.5}.back b{font-family:'Playfair Display',serif;color:var(--rose);font-size:17px;margin-bottom:5px}
+.friendrow{font-size:clamp(50px,10vw,85px);display:flex;justify-content:center;gap:22px;margin:25px}.friendrow span{display:inline-block}.dance{animation:dance .55s infinite alternate}@keyframes dance{to{transform:translateY(-18px) rotate(12deg)}}
+.letter{max-width:730px;text-align:left;margin:24px auto;padding:clamp(22px,5vw,42px);background:#fffaf8;border:1px solid var(--line);border-radius:20px;line-height:1.95;color:#766b76}.letter p{margin:0 0 17px}.letter .sign{font-family:'Playfair Display',serif;font-size:22px;color:var(--rose);text-align:right}
+.option{border:1px solid var(--line);background:#fffaf8;color:#6e5868;border-radius:14px;padding:14px 18px;margin:6px;transition:.2s}.option:hover{border-color:var(--rose);transform:translateY(-2px)}
+footer{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#a595a0;margin-top:30px}
+#confetti{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}.conf{position:absolute;top:-25px;font-size:20px;animation:rain 3.6s linear forwards}@keyframes rain{to{transform:translateY(110vh) rotate(680deg);opacity:0}}
+@media(max-width:650px){.nav{top:10px}.screen{padding-top:88px}.two-col{grid-template-columns:1fr}.flipgrid{grid-template-columns:repeat(3,1fr);gap:9px}.flip{height:132px}.face{padding:8px}.back{font-size:11px}.balloon{width:59px;height:78px}.balloon:after{left:25px}.balloon:before{left:29px}}
+@media(max-width:370px){.flipgrid{grid-template-columns:repeat(2,1fr)}.navright{font-size:9px}}
+
+/* Premium interaction layer */
+#gate{position:relative}
+.gate-actions{position:relative;display:flex;justify-content:center;align-items:center;gap:18px;min-height:90px;margin:28px auto 8px;max-width:420px}
+.gate-btn{min-width:125px;touch-action:manipulation}
+#yesBtn{background:linear-gradient(120deg,#c7a16a,#e3c99b);color:#332a2b}
+#noBtn{background:#fff;color:#8c7785;border:1px solid var(--line)}
+#countdown{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:#fff8f1ed;backdrop-filter:blur(12px);font-family:'Playfair Display',serif;font-size:clamp(90px,25vw,180px);color:var(--rose)}
+#countdown.show{display:flex;animation:countPop .5s ease}
+@keyframes countPop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+#transitionFX{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;display:none}
+#transitionFX.show{display:block}
+.trans-balloon{position:absolute;bottom:-150px;font-size:clamp(45px,10vw,90px);animation:balloonRise 1.35s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes balloonRise{0%{transform:translateY(0) rotate(-12deg);opacity:0}15%{opacity:1}65%{transform:translateY(-75vh) translateX(18px) rotate(12deg);opacity:1}100%{transform:translate(110vw,-85vh) rotate(30deg);opacity:0}}
+.screen.active{animation:enter .75s cubic-bezier(.2,.75,.25,1)}
+@media(max-width:500px){.gate-actions{gap:10px}.gate-btn{min-width:112px;padding:14px 18px}}
+
+
+/* Interactive cake-cutting experience */
+.cake-scene{position:relative;width:min(430px,100%);height:285px;margin:22px auto 8px;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 50% 80%,#f5e3e9 0,transparent 58%)}
+.cake-board{position:absolute;bottom:42px;width:88%;height:22px;border-radius:50%;background:linear-gradient(90deg,#d7bdc7,#fff4f2 48%,#d5bdc9);box-shadow:0 12px 20px #8d63751b}
+.birthday-cake{position:relative;width:230px;height:172px;z-index:2;filter:drop-shadow(0 13px 12px #9b687329);transition:transform .55s}
+.cake-layer{position:absolute;left:20px;width:190px;border-radius:16px 16px 12px 12px}
+.layer-top{top:45px;height:55px;background:linear-gradient(180deg,#f8c7d4,#e9a1b6);border:3px solid #fff0f3}
+.layer-bottom{top:91px;height:57px;background:linear-gradient(180deg,#f2b7c7,#d982a0);border:3px solid #fff0f3}
+.cake-icing{position:absolute;z-index:3;left:14px;top:35px;width:202px;height:27px;border-radius:50%;background:linear-gradient(180deg,#fffdfb,#f9e5e9);border:2px solid #f5d8df}
+.cake-icing:after{content:"";position:absolute;left:16px;right:16px;top:12px;height:22px;background:radial-gradient(ellipse at 50% 0,#fffdfb 0 45%,transparent 48%);background-size:34px 24px}
+.cake-top{position:absolute;z-index:4;left:18px;top:14px;width:194px;height:45px;border-radius:50%;background:linear-gradient(145deg,#fff9f4,#f5dce3);border:3px solid #fff;display:flex;align-items:center;justify-content:space-evenly;color:#c66d85;font-family:'Playfair Display',serif;font-size:22px}
+.cake-top span:nth-child(2){font-size:27px;color:#c8a56a}
+.cake-plate{position:absolute;bottom:0;left:0;width:230px;height:18px;border-radius:50%;background:linear-gradient(90deg,#fff,#ead9df,#fff);border:1px solid #eadde0}
+.cake-slice{position:absolute;z-index:5;right:8px;top:53px;width:72px;height:91px;background:linear-gradient(180deg,#fff2f5 0 15%,#eaa5b8 16% 53%,#d9809c 54%);clip-path:polygon(0 0,100% 18%,100% 100%,0 82%);border:2px solid #fff;opacity:0;transform:translate(0,0) rotate(0);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.birthday-cake.cut .cake-slice{opacity:1;transform:translate(75px,-7px) rotate(13deg)}
+.birthday-cake.cut{transform:translateX(-12px)}
+.cake-knife{position:absolute;z-index:8;left:0;top:0;font-size:29px;opacity:0;pointer-events:none;transform:rotate(-35deg);filter:drop-shadow(0 3px 3px #6b4b5b35)}
+.cake-sparkle{position:absolute;bottom:13px;color:#c8a56a;letter-spacing:.3em;font-size:14px}
+#cakeNext:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
+/* Full-body bear, bunny and duck party crew */
+.party-stage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(22px,7vw,58px);min-height:255px;margin:28px auto 22px;padding:20px 8px 12px;max-width:620px;overflow:hidden}
+.animal{position:relative;width:112px;height:205px;flex:0 1 112px;transform-origin:50% 90%;filter:drop-shadow(0 8px 8px #75556b18)}
+.animal-head{position:absolute;z-index:4;left:21px;top:14px;width:70px;height:70px;border-radius:48%;background:var(--fur);border:2px solid #ffffffb8}
+.animal-body{position:absolute;z-index:2;left:25px;top:82px;width:64px;height:77px;border-radius:45% 45% 38% 38%;background:var(--fur);border:2px solid #ffffffb8}
+.belly{position:absolute;left:13px;top:15px;width:34px;height:48px;border-radius:50%;background:var(--belly,#fff0e8)}
+.animal-ear{position:absolute;z-index:1;top:4px;width:29px;height:34px;border-radius:50%;background:var(--fur);border:2px solid #ffffffb8}
+.animal-ear.left{left:20px}.animal-ear.right{right:20px}
+.animal-eye{position:absolute;top:27px;width:6px;height:8px;border-radius:50%;background:#493743}.animal-eye.left{left:20px}.animal-eye.right{right:20px}
+.animal-muzzle{position:absolute;left:23px;top:39px;width:25px;height:18px;border-radius:50%;background:#fff0e8}
+.animal-nose{position:absolute;z-index:2;left:33px;top:42px;width:8px;height:6px;border-radius:50%;background:#493743}
+.animal-arm{position:absolute;z-index:1;top:91px;width:19px;height:58px;border-radius:20px;background:var(--fur);border:2px solid #ffffffa8;transform-origin:50% 8px}
+.animal-arm.left{left:12px;transform:rotate(24deg)}.animal-arm.right{right:10px;transform:rotate(-24deg)}
+.animal-leg{position:absolute;z-index:1;top:147px;width:23px;height:48px;border-radius:16px;background:var(--fur);border:2px solid #ffffffa8;transform-origin:50% 5px}
+.animal-leg.left{left:31px}.animal-leg.right{right:28px}
+.bear{--fur:#bd8967;--belly:#f4d7c4}.bear .animal-head{border-radius:45%}.bear .animal-ear{width:29px;height:29px;border-radius:50%}.bear .animal-muzzle{background:#f5d9c7}
+.bunny{--fur:#fff5ef;--belly:#f6dce5}.bunny-ear{position:absolute;z-index:1;top:-22px;width:22px;height:55px;border-radius:60% 60% 45% 45%;background:#fff4ef;border:2px solid #ead5dd}.bunny-ear:after{content:"";position:absolute;inset:7px 5px;border-radius:inherit;background:#e9aab7}.bunny-ear.left{left:27px;transform:rotate(-13deg)}.bunny-ear.right{right:27px;transform:rotate(13deg)}
+.bunny .animal-head{background:#fff5ef}.bunny-cheek{position:absolute;top:43px;width:10px;height:6px;border-radius:50%;background:#efa9b8}.bunny-cheek.left{left:10px}.bunny-cheek.right{right:10px}.bunny-nose{position:absolute;left:32px;top:42px;width:8px;height:7px;border-radius:50%;background:#d77f9a}
+.duck{--fur:#f7cf68;--belly:#fff0bd}.duck .animal-head{border-radius:48% 48% 44% 44%}.duck .animal-body{border-radius:48% 48% 38% 38%}.duck-beak{position:absolute;left:27px;top:41px;width:20px;height:12px;background:#e9913f;clip-path:polygon(0 0,100% 15%,0 100%)}.duck .animal-arm{height:43px;border-radius:80% 20% 80% 20%;background:#f1bd4f}.duck-foot{position:absolute;z-index:3;top:185px;width:26px;height:11px;border-radius:60% 60% 45% 45%;background:#e9913f}.duck-foot.left{left:24px}.duck-foot.right{right:22px}
+.party-stage.dancing .animal{animation:animalBounce .52s ease-in-out infinite alternate}
+.party-stage.dancing .animal:nth-child(2){animation-delay:.13s}.party-stage.dancing .animal:nth-child(3){animation-delay:.26s}
+.party-stage.dancing .animal-arm.left{animation:armLeft .42s ease-in-out infinite alternate}.party-stage.dancing .animal-arm.right{animation:armRight .42s ease-in-out infinite alternate}
+.party-stage.dancing .animal-leg.left{animation:legDance .42s ease-in-out infinite alternate}.party-stage.dancing .animal-leg.right{animation:legDance .42s ease-in-out infinite alternate-reverse}
+@keyframes animalBounce{to{transform:translateY(-17px) rotate(5deg)}}@keyframes armLeft{to{transform:rotate(-48deg)}}@keyframes armRight{to{transform:rotate(48deg)}}@keyframes legDance{to{transform:rotate(18deg)}}
+@media(max-width:500px){.party-stage{gap:8px;min-height:220px;padding-inline:0}.animal{transform:scale(.82);transform-origin:bottom center;margin-inline:-7px}.cake-scene{height:255px}.birthday-cake{transform:scale(.88)}.birthday-cake.cut{transform:scale(.84) translateX(-12px)}}
+@media(prefers-reduced-motion:reduce){.party-stage.dancing .animal,.party-stage.dancing .animal-arm,.party-stage.dancing .animal-leg{animation-duration:1.5s}}
+
+</style>
+</head>
+<body>
+<div class="progress"><span id="bar"></span></div><header class="nav"><div class="brand">THE LITTLE <span>CELEBRATION</span> STUDIO</div><div class="navright" id="step">A birthday story · 01 / 12</div></header><div id="confetti"></div>
+<div id="transitionFX"></div><div id="countdown">3</div>
+<section class="screen active" id="gate"><div class="wrap"><div class="hero-card">
+<div class="eyebrow">A little invitation awaits</div><div class="hero-art">🎀 🧸 🌷</div>
+<div class="ornament">✦ ✧ ✦</div><div class="micro">A special birthday experience</div>
+<h1 class="title">Hello, <em>Rania.</em></h1>
+<p class="lead">A little celebration has been prepared for you. Would you like to step inside and explore it?</p>
+<div class="gate-actions" id="gateActions"><button class="btn gate-btn" id="yesBtn" type="button">YES ✨</button><button class="btn light gate-btn" id="noBtn" type="button">NO</button></div>
+<p class="micro" id="gateHint">One little tap opens a world of birthday surprises.</p>
+<footer>9 January · Your birthday wonderland</footer></div></div></section>
+<section class="screen" id="p0"><div class="wrap"><div class="hero-card"><div class="eyebrow">A little world made of wishes</div><div class="hero-art">🎀 🧸 🎂</div><div class="ornament">✦ ✧ ✦</div><div class="micro">A special day • A special person</div><h1 class="title">Hello, <em>Rania.</em></h1><p class="lead">A little birthday story is waiting for you. Filled with tiny surprises, lovely details and moments made to make you smile.</p><div class="actions"><button class="btn gold" onclick="go(1)">Enter the celebration&nbsp; →</button></div><footer>9 January · Your day, your little wonderland</footer></div></div></section>
+<section class="screen" id="p1"><div class="wrap surface"><div class="eyebrow">Chapter 01 · The beginning</div><div class="hero-art">🌷</div><h2>Today deserves a little extra magic.</h2><p class="lead">Some days are more than just dates on a calendar. They are reminders of how much happiness one person can bring into the world. Today is a chance to celebrate you—your smile, your dreams, your kindness and all the wonderful things still waiting ahead.</p><p class="lead">So take a deep breath, leave the ordinary behind for a few minutes, and enjoy this small collection of birthday moments. There is something waiting on every page. ✨</p><button class="btn" onclick="go(2)">Let's make a wish</button></div></section>
+<section class="screen" id="p2"><div class="wrap surface"><div class="eyebrow">Chapter 02 · Make a wish</div><h2>A wish, just for you.</h2><div class="cake" onclick="cakeTap()">🎂</div><p class="lead">Tap the three candles one by one. Close your eyes, make a wish and let the birthday magic do the rest.</p><div class="candles" id="candles"><button class="candle" onclick="blow(this)">🕯️</button><button class="candle" onclick="blow(this)">🕯️</button><button class="candle" onclick="blow(this)">🕯️</button></div><p class="micro" id="cmsg">Three little lights are glowing</p><div class="actions"><button class="btn" id="cnext" style="display:none" onclick="go(3)">Wish made · Continue →</button></div></div></section>
+<section class="screen" id="p3"><div class="wrap surface"><div class="eyebrow">Chapter 03 · A sky full of surprises</div><h2>Pop the birthday balloons.</h2><p class="lead">Eight balloons. Eight little surprises. Tap each one and see what the celebration has hidden inside.</p><div class="balloon-grid" id="balloons"></div><p class="micro" id="bmsg">0 / 8 surprises discovered</p><button class="btn" id="bnext" style="display:none" onclick="go(4)">See what you found →</button></div></section>
+<section class="screen" id="p4"><div class="wrap surface"><div class="eyebrow">Chapter 04 · Little treasures</div><h2>A box of good things.</h2><p class="lead">The balloons left a few gifts behind. Each one represents something worth carrying into a new year.</p><div class="two-col"><div class="wish-tile"><div>🌟</div><b>Bright opportunities</b><p>May new doors open and exciting paths find their way to you.</p></div><div class="wish-tile"><div>🌷</div><b>Everyday happiness</b><p>May ordinary moments become memories you treasure.</p></div><div class="wish-tile"><div>🦋</div><b>Room to grow</b><p>May you keep discovering your strengths and becoming your best self.</p></div><div class="wish-tile"><div>🍀</div><b>Health & peace</b><p>May calm days, good health and gentle moments surround you.</p></div><div class="wish-tile"><div>🏆</div><b>Well-earned success</b><p>May your effort turn into achievements you feel proud of.</p></div><div class="wish-tile"><div>💖</div><b>Kind people</b><p>May you always find sincerity, respect and warmth around you.</p></div></div><button class="btn" onclick="go(5)">Meet your birthday friends →</button></div></section>
+<section class="screen" id="p5"><div class="wrap surface"><div class="eyebrow">Chapter 05 · The birthday crew</div><h2>Your little friends have arrived.</h2><p class="lead">A bear, a bunny and a very enthusiastic little duck are ready to celebrate. Tap the button to start their dance.</p><div class="party-stage" id="friends">
+<div class="animal bear"><div class="animal-ear left"></div><div class="animal-ear right"></div><div class="animal-head"><i class="animal-eye left"></i><i class="animal-eye right"></i><i class="animal-muzzle"></i><i class="animal-nose"></i></div><div class="animal-body"><i class="belly"></i></div><i class="animal-arm left"></i><i class="animal-arm right"></i><i class="animal-leg left"></i><i class="animal-leg right"></i></div>
+<div class="animal bunny"><div class="bunny-ear left"></div><div class="bunny-ear right"></div><div class="animal-head"><i class="animal-eye left"></i><i class="animal-eye right"></i><i class="bunny-cheek left"></i><i class="bunny-cheek right"></i><i class="bunny-nose"></i></div><div class="animal-body"><i class="belly"></i></div><i class="animal-arm left"></i><i class="animal-arm right"></i><i class="animal-leg left"></i><i class="animal-leg right"></i></div>
+<div class="animal duck"><div class="animal-head"><i class="animal-eye left"></i><i class="animal-eye right"></i><i class="duck-beak"></i></div><div class="animal-body"><i class="belly"></i></div><i class="animal-arm left"></i><i class="animal-arm right"></i><i class="animal-leg left"></i><i class="animal-leg right"></i><i class="duck-foot left"></i><i class="duck-foot right"></i></div>
+</div><button class="btn gold" onclick="dance()">Start the tiny dance party ♪</button><p class="micro" id="dmsg">Three friends, one very happy mission.</p><div class="actions"><button class="btn" onclick="go(6)">Next little surprise →</button></div></div></section>
+<section class="screen" id="p6"><div class="wrap surface"><div class="eyebrow">Chapter 06 · A tiny birthday game</div><h2>Three cheerful questions.</h2><p class="lead" id="question">What should every birthday have?</p><div id="answers"></div><p class="micro" id="qmsg">Get all three to unlock the next chapter.</p><button class="btn" id="qnext" style="display:none" onclick="go(7)">You did it →</button></div></section>
+<section class="screen" id="p7"><div class="wrap surface"><div class="eyebrow">Chapter 07 · The birthday cake</div><h2>Let's cut your birthday cake!</h2><p class="lead">Make a long swipe across the cake with your finger. Watch the slice separate and reveal a little birthday magic. ✨</p><div class="cake-scene" id="cakeScene" aria-label="Swipe across the birthday cake to cut it"><div class="cake-board"></div><div class="birthday-cake" id="birthdayCake"><div class="cake-top"><span>✦</span><span>R</span><span>✦</span></div><div class="cake-layer layer-top"></div><div class="cake-icing"></div><div class="cake-layer layer-bottom"></div><div class="cake-plate"></div><div class="cake-slice" id="cakeSlice"></div></div><div class="cake-knife" id="cakeKnife">🔪</div><div class="cake-sparkle">✦　✧　✦</div></div><p class="micro" id="cakeMsg">Touch the cake and swipe from left to right</p><button class="btn" id="cakeNext" disabled>Continue to your birthday letter →</button></div></section>
+<section class="screen" id="p8"><div class="wrap surface"><div class="eyebrow">Chapter 08 · A note to remember</div><h2>A little letter for Rania.</h2><div class="letter"><p>Dear Rania,</p><p>May this new year of your life bring you the kind of happiness that stays—not just the excitement of special occasions, but the quiet comfort of knowing that good things are growing around you. May you wake up with hope, find reasons to laugh during ordinary days, and end each evening feeling proud of how far you have come.</p><p>May you have courage for the things that challenge you, patience for the things that take time, and confidence to follow the dreams that matter to you. May every setback teach you something useful, every achievement remind you of your strength, and every new beginning bring a little more possibility into your world.</p><p>I hope you always make room for the things that make you feel alive: new places, favourite songs, spontaneous laughter, beautiful memories, learning something unexpected and spending time with people who bring out the best in you.</p><p>Most of all, may you be gentle with yourself. Celebrate your progress, appreciate your own journey and never underestimate the difference your presence makes. You deserve respect, kindness, good health, peace and every opportunity to shine.</p><p>Have the loveliest birthday and an even lovelier year ahead. 🌸</p><div class="sign">With the warmest wishes ✨</div></div><button class="btn" onclick="go(9)">Keep the story going →</button></div></section>
+<section class="screen" id="p9"><div class="wrap surface"><div class="eyebrow">Chapter 09 · Your year, your way</div><h2>Pick a wish for the year ahead.</h2><p class="lead">There is no wrong answer. Choose the feeling you want more of in your next chapter.</p><div class="two-col"><button class="option" onclick="pickMood('Adventure, discovery and beautiful new places 🌍')">🌍 &nbsp; Adventure</button><button class="option" onclick="pickMood('Confidence, achievement and success 🏆')">🏆 &nbsp; Success</button><button class="option" onclick="pickMood('Peace, balance and gentle days 🌷')">🌷 &nbsp; Peace</button><button class="option" onclick="pickMood('Laughter, friendship and joyful memories 🎈')">🎈 &nbsp; Joy</button></div><p class="micro" id="moodmsg">Your chosen wish will appear here.</p><button class="btn" onclick="go(10)">A few final wishes →</button></div></section>
+<section class="screen" id="p10"><div class="wrap surface"><div class="eyebrow">Chapter 10 · The birthday wishes</div><div class="ornament">✦ ✧ ✦</div><h2>For a year that feels wonderful.</h2><p class="lead">May your days be filled with meaningful moments and your heart with reasons to be grateful. May the plans you are working towards come together beautifully, and may unexpected good news find you when you least expect it.</p><p class="lead">May you always have the strength to begin again, the wisdom to choose what is right for you, and the courage to say yes to opportunities that help you grow. May your hard work be noticed, your talents be appreciated and your dreams be given room to become real.</p><p class="lead">May there be lovely little adventures, peaceful mornings, delicious cake, favourite music, warm conversations, thoughtful surprises and laughter that makes your cheeks hurt. May difficult days pass gently, good days last longer, and beautiful memories keep finding you.</p><p class="lead">Wishing you health that supports your dreams, confidence that carries you forward, friendships that feel genuine, success that feels meaningful and happiness in all its different forms. Keep shining, keep learning, keep smiling—and never forget that a whole new chapter is yours to write. 💗</p><button class="btn gold" onclick="go(11)">Open the grand finale ✨</button></div></section>
+<section class="screen" id="p11"><div class="wrap"><div class="hero-card"><div class="eyebrow">The final chapter · A day to celebrate</div><div class="hero-art">🎂 🧸 🦋</div><div class="ornament">✦ ✧ ✦</div><div class="micro">9 January</div><h1 class="title">Happy Birthday,<br><em>Rania!</em></h1><p class="lead">May your new chapter be full of colour, kindness, confidence and wonderful surprises. Keep growing, keep glowing and keep being beautifully you.</p><div class="actions"><button class="btn gold" onclick="finale()">Celebrate one more time 🎉</button><button class="btn light" onclick="go(0)">Replay the birthday story ↻</button></div><footer>Created as a little celebration of you</footer></div></div></section>
+<script>
+let current=-1,blown=0,popped=0,qIndex=0,yesMoves=0,noMoves=0,gateStarted=false,cakeCut=false;
+const byId=id=>document.getElementById(id);
+function transitionBalloons(){
+ const root=byId('transitionFX');root.innerHTML='';root.classList.add('show');
+ const icons=['🎈','🎈','🎊','🎈','💗','🎈','🌸','🎉','🎈','✨','🎈','🎀'];
+ icons.forEach((v,i)=>{let el=document.createElement('span');el.className='trans-balloon';el.textContent=v;el.style.left=(Math.random()*88)+'%';el.style.animationDelay=(Math.random()*.24)+'s';root.appendChild(el)});
+ setTimeout(()=>{root.classList.remove('show');root.innerHTML=''},1550);
+}
+function go(n){
+ const old=current<0?byId('gate'):byId('p'+current);
+ old.classList.remove('active');transitionBalloons();current=n;
+ byId('p'+n).classList.add('active');byId('bar').style.width=((n+1)/12*100)+'%';
+ byId('step').textContent='A birthday story · '+String(n+1).padStart(2,'0')+' / 12';
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(n===3)initBalloons();if(n===6)initQuiz();if(n===11)confetti(55)
+}
+function moveButton(id,which){
+ const b=byId(id),area=byId('gateActions'),r=area.getBoundingClientRect();
+ const maxX=Math.max(0,area.clientWidth-b.offsetWidth),maxY=28;
+ b.style.position='relative';b.style.left=(Math.random()*maxX-maxX/2)+'px';
+ b.style.top=(Math.random()*maxY-maxY/2)+'px';
+ if(which==='yes'){yesMoves++;byId('gateHint').textContent=yesMoves<4?'Hehe! A tiny birthday chase… '+yesMoves+'/4':'You caught it! Now tap YES to begin ✨';}
+ else {noMoves++;byId('gateHint').textContent='That button is playing hide-and-seek too! 😄';}
+}
+function startBirthday(){
+ if(gateStarted)return;gateStarted=true;
+ byId('gateHint').textContent='Get ready for a little birthday magic…';
+ byId('yesBtn').disabled=true;byId('noBtn').disabled=true;
+ const overlay=byId('countdown');overlay.classList.add('show');
+ let count=3;overlay.textContent='3';
+ const timer=setInterval(()=>{count--;if(count>0){overlay.textContent=String(count)}
+ else{clearInterval(timer);overlay.textContent='🎉';confetti(90);transitionBalloons();setTimeout(()=>{overlay.classList.remove('show');go(0);confetti(45)},950)}},850);
+}
+byId('yesBtn').addEventListener('pointerenter',()=>{if(!gateStarted&&yesMoves<4)moveButton('yesBtn','yes')});
+byId('noBtn').addEventListener('pointerenter',()=>{if(!gateStarted)moveButton('noBtn','no')});
+byId('yesBtn').addEventListener('click',startBirthday);
+byId('noBtn').addEventListener('click',()=>{if(!gateStarted)moveButton('noBtn','no')});
+function confetti(num=24){let root=byId('confetti'),em=['✦','✨','🎉','🌸','💗','🎊','⭐'];for(let i=0;i<num;i++){let s=document.createElement('span');s.className='conf';s.textContent=em[Math.random()*em.length|0];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*1.3+'s';root.appendChild(s);setTimeout(()=>s.remove(),4200)}}
+function blow(el){if(el.classList.contains('off'))return;el.classList.add('off');el.textContent='💨';blown++;byId('cmsg').textContent=blown===3?'Your wish is on its way to the universe ✨':(3-blown)+' little lights still glowing';if(blown===3){byId('cnext').style.display='inline-block';confetti(35)}}
+function cakeTap(){byId('cmsg').textContent='A little sweetness makes every wish better 🍰'}
+const palette=['#d77f9a','#a997c9','#80b8b3','#d6a66e','#c28cb3','#8baacb','#d58d7c','#91ad8a'];
+const secrets=['A little sunshine ☀️','A lucky star ⭐','A warm hug 🤗','A pocket of joy 💗','A beautiful memory 🌷','A dream taking shape 🌈','A sprinkle of magic ✨','A year of laughter 🥳'];
+function initBalloons(){if(byId('balloons').children.length)return;palette.forEach((c,i)=>{let b=document.createElement('button');b.className='balloon';b.style.background=c;b.style.borderColor=c;b.textContent='✦';b.setAttribute('aria-label','Pop surprise balloon');b.onclick=()=>{if(b.classList.contains('popped'))return;b.classList.add('popped');b.textContent='';popped++;byId('bmsg').textContent=popped+'/8 · '+secrets[i];confetti(9);if(popped===8){byId('bmsg').textContent='Every surprise discovered. A little gift collection awaits!';byId('bnext').style.display='inline-block';confetti(30)}};byId('balloons').appendChild(b)})}
+function dance(){byId('friends').classList.add('dancing');byId('dmsg').textContent='The birthday crew says: hooray for Rania! 🎊';confetti(28)}
+const questions=[['What belongs in a perfect birthday?',['A little joy and cake 🎂','A pile of chores 📚','A broken alarm ⏰'],0],['What should you always make time for?',['Your dreams and happiness 🌷','Worrying all day 😵','Giving up early 💤'],0],['What is waiting in your new chapter?',['Possibilities and good things ✨','Absolutely nothing','More candles to count 🕯️'],0]];
+function initQuiz(){if(byId('answers').children.length)return;showQuestion()}
+function showQuestion(){let q=questions[qIndex];byId('question').textContent='Question '+(qIndex+1)+' of 3 · '+q[0];byId('answers').innerHTML='';q[1].forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.textContent=v;b.onclick=()=>{if(i!==q[2]){byId('qmsg').textContent='Not quite—give it another try 💗';return}qIndex++;byId('qmsg').textContent='Lovely choice! Correct ✨';if(qIndex===3){byId('question').textContent='You completed the birthday mini-game!';byId('answers').innerHTML='';byId('qnext').style.display='inline-block';confetti(25)}else setTimeout(showQuestion,650)};byId('answers').appendChild(b)})}
+// Finger / mouse swipe interaction for the birthday cake.
+const cakeScene=byId('cakeScene'),birthdayCake=byId('birthdayCake'),cakeKnife=byId('cakeKnife');
+let cakePointerDown=false,cakeStartX=0,cakeStartY=0;
+cakeScene.addEventListener('pointerdown',e=>{if(cakeCut)return;cakePointerDown=true;cakeStartX=e.clientX;cakeStartY=e.clientY;cakeKnife.style.opacity='1';cakeKnife.style.left=(e.clientX-cakeScene.getBoundingClientRect().left-12)+'px';cakeKnife.style.top=(e.clientY-cakeScene.getBoundingClientRect().top-18)+'px';cakeScene.setPointerCapture(e.pointerId)});
+cakeScene.addEventListener('pointermove',e=>{if(!cakePointerDown)return;const r=cakeScene.getBoundingClientRect();cakeKnife.style.left=(e.clientX-r.left-12)+'px';cakeKnife.style.top=(e.clientY-r.top-18)+'px'});
+function finishCakeSwipe(e){if(!cakePointerDown)return;cakePointerDown=false;cakeKnife.style.opacity='0';const dx=e.clientX-cakeStartX,dy=e.clientY-cakeStartY;if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.15){cakeCut=true;birthdayCake.classList.add('cut');byId('cakeMsg').textContent='Beautiful cut! A sweet birthday wish just came true. 🍰💗';byId('cakeNext').disabled=false;confetti(55)}else{byId('cakeMsg').textContent='Swipe a little farther across the cake to make your slice 💕'}}
+cakeScene.addEventListener('pointerup',finishCakeSwipe);cakeScene.addEventListener('pointercancel',()=>{cakePointerDown=false;cakeKnife.style.opacity='0'});
+byId('cakeNext').addEventListener('click',()=>{if(cakeCut)go(8)});
+function pickMood(t){byId('moodmsg').textContent='Your birthday wish: '+t;confetti(12)}
+function finale(){confetti(100);byId('step').textContent='Hooray · Happy Birthday Rania!'}
+</script></body></html>
